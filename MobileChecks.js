@@ -1,0 +1,23 @@
+function expect(value,name){if(!value)throw Error(name)}
+runFrame();
+expect(bar.hasAttribute('data-quiet-dock') && r.hasAttribute('data-quiet-skip'),'Reels gap removed');
+expect(h.hasAttribute('data-quiet-active'),'home selected');
+expect([h,d,s,a].map(n=>n.getAttribute('data-quiet-item')).join('/')==='home/inbox/search/profile','four tabs');
+location.pathname='/direct/inbox/';
+events['quiet-location']();runFrame();
+expect(d.hasAttribute('data-quiet-active') && !h.hasAttribute('data-quiet-active'),'messages highlighted');
+location.pathname='/direct/t/123/';
+events['quiet-location']();runFrame();
+expect(!bar.hasAttribute('data-quiet-dock'),'no dock inside chat');
+location.pathname='/accounts/login/';
+signedOut=true;events.pageshow();runFrame();
+expect(!bar.hasAttribute('data-quiet-dock') && lastURL===null,'login is untouched');
+location.pathname='/p/shared/';
+events.pageshow();runFrame();
+expect(lastURL===null,'deep link preserved');
+location.pathname='/';
+const sessionStorage={getItem:()=>null,setItem:()=>{}};
+events.pageshow();runFrame();
+expect(lastURL==='https://www.instagram.com/accounts/login/','use Instagram sign-in on splash');
+lastURL=null;events.pageshow();runFrame();
+expect(lastURL===null,'no redirect loop');
